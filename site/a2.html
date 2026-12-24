@@ -1,0 +1,71 @@
+<h1>Design rules and types of analysis</h1>
+<p class="lead">In A.1 the consequence class decided which strategy is needed. Now we need numbers: how strong a tie has to be, how large a floor area may be lost, and what happens in the first second after a column has gone.</p>
+
+<section class="lab"><header><h3>Try it: remove one column</h3><p>Click on a column in the plan. Guess first which distance between the columns is the largest that still satisfies the limit for a column inside the building.</p></header>
+<div class="grid two"><div class="ctl">
+<label for="sx"><span><i>Column distance, long side</i><output id="sxO"></output></span><input type="range" id="sx" min="3" max="12" step="0.5" value="6"></label>
+<label for="sy"><span><i>Column distance, short side</i><output id="syO"></output></span><input type="range" id="sy" min="3" max="12" step="0.5" value="6"></label>
+<label for="nx"><span><i>Bays, long side</i><output id="nxO"></output></span><input type="range" id="nx" min="3" max="12" value="10"></label>
+<button class="btn b s" type="button" data-c="corner">Corner</button><button class="btn b s" type="button" data-c="side">Long side</button><button class="btn b s" type="button" data-c="inside">Inside</button></div>
+<div class="pane"><svg id="plan" viewBox="0 0 640 340" role="img" aria-label="Plan of the building with the lost column and the floor area that falls"></svg></div></div>
+<div class="out"><div><small>area that falls, one storey</small><strong id="aF"></strong></div><div><small>15 % of the floor</small><strong id="a15"></strong></div><div><small>limit</small><strong id="aL"></strong></div><div><small>area / limit</small><strong id="aR"></strong></div></div>
+<p class="verdict" id="v1" aria-live="polite"></p></section>
+<p class="text">The figure assumes that all bays next to the lost column fall, i.e. that the floor has no other load path. The building has three bays in the short direction. In a small building the 15 % governs, and then even a short distance is not enough for an inside column.</p>
+
+<div class="text"><h2>The rules for each consequence class</h2></div>
+<div class="scroll"><table class="wide"><tr><th>Class</th><th>What has to be shown</th></tr>
+<tr><td>CC1</td><td>Design for normal use according to EN 1990 to EN 1999. No further check.</td></tr>
+<tr><td>CC2a</td><td>Horizontal ties, or anchorage of suspended floors to the walls</td></tr>
+<tr><td>CC2b</td><td>One of three: (a) horizontal and vertical ties, (b) notional removal of each supporting column, and of each beam that supports a column, one at a time, or (c) key elements where the damage in (b) is too large</td></tr>
+<tr><td>CC3</td><td>Systematic risk assessment for foreseeable and unforeseeable hazards</td></tr></table></div>
+<div class="text"><p>In the notional removal the collapse may not exceed 15 % of the floor area or 100 m², whichever is smaller, in each of two adjacent storeys. If this is not possible, the member is designed as a key element for an accidental load $A_d=34$ kN/m² in any direction. The check uses the accidental combination, in which all partial factors are 1.0:</p>
+$$\sum G_{k,j}+A_d+(\psi_{1,1}\ \text{or}\ \psi_{2,1})\,Q_{k,1}+\sum_{i>1}\psi_{2,i}\,Q_{k,i}$$
+<p>For notional removal $A_d=0$, since the removed member is the action.</p>
+
+<h2>Ties</h2><p>For framed structures EN 1991-1-7 gives the design force of the horizontal ties, where $s$ is the distance between the ties and $L$ is their span:</p>
+$$T_i=0.8\,(g_k+\psi q_k)\,s\,L\ge75\ \text{kN},\qquad T_p=0.4\,(g_k+\psi q_k)\,s\,L\ge75\ \text{kN}$$
+<p>$T_i$ is for internal ties and $T_p$ for ties along the edge. The vertical ties have to carry the largest design reaction from any one storey, in tension and continuously from the foundation to the roof.</p></div>
+<section class="lab"><header><h3>Try it: how strong are the ties?</h3><p>The start values are the ones for the frame in A.4. The factor ψ is ψ₁ or ψ₂, and it is chosen in the National Annex.</p></header>
+<div class="grid two"><div class="ctl">
+<label for="g"><span><i>Dead load g<sub>k</sub></i><output id="gO"></output></span><input type="range" id="g" min="1" max="8" step="0.25" value="4"></label>
+<label for="q"><span><i>Live load q<sub>k</sub></i><output id="qO"></output></span><input type="range" id="q" min="1.5" max="6" step="0.5" value="3"></label>
+<label for="psi"><span><i>ψ</i><output id="psiO"></output></span><input type="range" id="psi" min="0" max="1" step="0.1" value="0.5"></label>
+<label for="s"><span><i>Distance s</i><output id="sO"></output></span><input type="range" id="s" min="2" max="12" step="0.5" value="6"></label>
+<label for="L"><span><i>Span L</i><output id="LO"></output></span><input type="range" id="L" min="3" max="12" step="0.5" value="6"></label></div>
+<div class="pane"><svg id="ties" viewBox="0 0 640 330" role="img" aria-label="Plan with internal ties and ties along the edge"></svg></div></div>
+<div class="out" style="grid-template-columns:1fr 1fr 1fr"><div><small>internal tie T<sub>i</sub></small><strong id="Ti"></strong></div><div><small>edge tie T<sub>p</sub></small><strong id="Tp"></strong></div><div><small>steel area for T<sub>i</sub> in S355</small><strong id="As"></strong></div></div>
+<p class="verdict" id="v2" aria-live="polite"></p></section>
+<div class="text"><p>The steel area for such a force is small. The difficult part is usually the joint, because the force has to pass through bolts, end plates and welds. The rule also gives no information about the deflection at which the tie can carry the floor, and this question is answered in A.4.</p>
+
+<h2>Which analysis is needed?</h2></div>
+<div class="scroll"><table class="wide"><tr><th></th><th>Linear</th><th>Nonlinear</th></tr>
+<tr><td>Geometry</td><td>Equilibrium on the undeformed structure</td><td>Second order ($P$-$\Delta$, $P$-$\delta$) and third order (catenary)</td></tr>
+<tr><td>Material</td><td>Elastic, without a limit</td><td>Plasticity, hinges, fracture</td></tr>
+<tr><td>Load</td><td>Static, load cases can be added</td><td>History of the load, sudden removal, load cases cannot be added</td></tr>
+<tr><td>Result for robustness</td><td>Utilisation after removal, i.e. first yield</td><td>Collapse load, $RSR$ and $RIF$</td></tr></table></div>
+<div class="text"><p>For normal loads linear analysis is adequate. When a column is lost, however, the deformations are large, the steel yields, and the event is sudden. There are three common procedures:</p>
+<ul><li>Linear static: the column is missing in the model, and the gravity load is multiplied by a dynamic factor of up to 2.0.</li><li>Nonlinear static: plasticity and large displacements are included, and the load is increased until collapse. The dynamic factor is lower than 2 and depends on the ductility.</li><li>Nonlinear dynamic: the column is removed suddenly in a time history. This is the most realistic procedure, and also the most expensive one.</li></ul></div>
+<section class="lab"><header><h3>Try it: the first second after the loss</h3><p>The structure above the lost column is replaced by one spring that yields at the resistance R. The static load P is applied suddenly. Find the lowest R/P for which the structure stays elastic.</p></header>
+<div class="grid"><div class="ctl">
+<label for="rp"><span><i>Strength R/P</i><output id="rpO"></output></span><input type="range" id="rp" min="0.9" max="3" step="0.05" value="2.5"></label>
+<label for="ze"><span><i>Damping</i><output id="zeO"></output></span><input type="range" id="ze" min="0" max="10" step="0.5" value="0"></label></div>
+<div class="pane"><h3>Deflection in time</h3><svg id="time" viewBox="0 0 380 280" role="img" aria-label="Deflection in time, divided by the static elastic deflection"></svg></div>
+<div class="pane"><h3>Force and deflection</h3><svg id="path" viewBox="0 0 380 280" role="img" aria-label="Force in the spring against the deflection"></svg></div></div>
+<div class="out" style="grid-template-columns:1fr 1fr"><div><small>largest deflection / static elastic deflection</small><strong id="dyn"></strong></div><div><small>ductility needed, μ</small><strong id="mu"></strong></div></div>
+<p class="verdict" id="v3" aria-live="polite"></p></section>
+<div class="text"><p>The factor 2 follows from energy. While the load $P$ moves by $u$ it does the work $Pu$, and an elastic spring with stiffness $k$ stores $\tfrac12ku^2$. The mass stops when these are equal:</p>
+$$P\,u=\tfrac12\,k\,u^2\quad\Rightarrow\quad u=\frac{2P}{k}=2\,u_{st}$$
+<p>If the spring yields at $R$, more energy is absorbed for the same force. Without damping, the ductility that is needed for $P\lt R\le 2P$ is</p>
+$$\mu=\frac{1}{2\,(1-P/R)}$$
+<p>With a strength of only $1.25P$ the structure survives if it can deform to 2.5 times the yield deflection. When the material is brittle, the full factor 2 is necessary. This is why ductility is worth so much for robustness.</p>
+
+<h2>What tests and case studies show</h2>
+<p>The lecture has three case studies, namely modular steel buildings, a building of cross-laminated timber, and a tall timber building. In all of them the connections decide if the damage stays local. This is also where numerical models are weakest, because the ductility and the fracture of a joint have to come from tests. Such tests are made on single joints, on a beam with its middle column removed, and in rare cases on whole buildings. In hybrid testing the critical part is tested in the laboratory while the rest of the structure is calculated at the same time.</p></div>
+
+<div class="use"><h2>For Assignment A.1–A.2</h2><p>Use this lesson for the design methods in Task 1, and for the qualitative examples in Task 2, e.g. a frame with and without ties. In A.3 you make the notional removal for your own frame. The full text is on <a href="https://brightspace.au.dk/">Brightspace</a>.</p>
+<h3>Where you need this later</h3><p>In B.4 you calculate a collapse load with plasticity and large displacements. In C.1 the dynamic factor is used again for a sudden load and for falling debris, and in C.2 the time history is calculated with finite elements.</p></div>
+<div class="text"><h2>Test yourself</h2><ol>
+<li>Find the force in an internal tie for $g_k=5$ kN/m², $q_k=2.5$ kN/m², $\psi=0.5$, $s=5$ m and $L=8$ m, in kN. <div class="ask" data-ask="tie"></div></li>
+<li>An office building has 7.5 m between the columns in both directions. Why is notional removal of an inside column difficult here, and what are the other options in CC2b?</li>
+<li>A colleague uses the factor 2.0 together with a nonlinear static analysis of a ductile steel frame. Is this on the safe side? What does it cost?</li></ol>
+<h2>References</h2><p>EN 1991-1-7:2006, Annex A and B. EN 1990, 6.4.3.3. Way (2011), SCI P391. For the dynamic factors: GSA (2016) and UFC 4-023-03.</p></div>

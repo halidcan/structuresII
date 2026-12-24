@@ -1,0 +1,50 @@
+<h1>Structural form and linear analysis</h1>
+<p class="lead">Four frames carry the same load with the same beams and columns. One of them is a plain rigid frame, and the others have bracing in different bays. Which one is best after the loss of a corner column, and is it also the best when a column in the middle is lost?</p>
+<section class="lab"><header><h3>Try it: the same frame in four versions</h3><p>Choose a version and remove a column. Write down your ranking before you look at the table below the figure.</p></header>
+<div class="grid two"><div class="ctl">
+<label for="va"><span>Structure</span><select id="va"><option value="rigid">Rigid frame</option><option value="core">Bracing in the middle bay (core)</option><option value="ends">Bracing in the end bays</option><option value="outrigger">Core and outriggers at the top</option></select></label>
+<label for="ca"><span>Case</span><select id="ca"><option value="-1">Intact</option><option value="1" selected>Mid-side column lost</option><option value="0">Corner column lost</option></select></label>
+<label for="bm"><span>Beams</span><select id="bm"><option>IPE300</option><option>IPE330</option><option selected>IPE360</option><option>IPE400</option><option>IPE450</option></select></label>
+<label for="co"><span>Columns</span><select id="co"><option>HEB200</option><option>HEB220</option><option>HEB240</option><option selected>HEB260</option><option>HEB280</option><option>HEB300</option></select></label></div>
+<div class="pane"><svg id="fr" viewBox="0 0 640 430" role="img" aria-label="Deformed frame with the utilisation of each member as colour"></svg></div></div>
+<div class="out"><div><small>utilisation η, accidental combination</small><strong id="eta"></strong></div><div><small>robustness index RIF</small><strong id="rif"></strong></div><div><small>deflection at the lost column</small><strong id="dfl"></strong></div><div><small>steel weight</small><strong id="wt"></strong></div></div>
+<p class="verdict" id="v1" aria-live="polite"></p>
+<div class="scroll pad"><table class="wide num" id="tab"></table></div></section>
+<p class="text">The frame has 4 storeys of 3.5 m and 3 bays of 6 m, rigid joints and pinned supports. The loads are the ones from the lecture, namely 4 kN/m² dead load, 3 kN/m² live load and 0.8 kN/m² wind on a width of 6 m. The diagonals have an area of 40 cm² and carry only axial force. The column is removed, while its foundation and the diagonals stay. The design check in the table uses 1.35 G + 1.5 Q + 0.9 W for the intact frame, and all other values use the accidental combination G + 0.5 Q.</p>
+
+<div class="text"><h2>Rigid or braced?</h2>
+<p>In a rigid frame the joints transfer moments, and horizontal load is carried by bending of the beams and the columns. The storeys rack, which is called the shear mode. This requires large columns and heavy joints. In a braced frame the bracing works as a vertical truss, where the columns are the chords and the diagonals are the web. The joints can be simple and the columns smaller, but all the horizontal load goes through a few members.</p>
+<p>With the height of the building, horizontal load and drift govern the design, and the efficient system changes:</p></div>
+{{forms}}
+<div class="text"><p>An outrigger connects the core with the outer columns. When the core bends, one column is pushed and the other is pulled, and this couple gives a reverse moment in the core. The moment in the core and the drift at the top are reduced. For a uniform structure and load, the best level for a single outrigger is around mid-height. In the example above it is placed in the top storey, where it can also carry the floors from above when a column is lost.</p>
+<p>Each form has its own alternative load paths and its own weak points. For a suspended structure, for example, one hanger carries a whole group of floors, and you should ask if it is a key element.</p>
+
+<h2>Robustness from a linear analysis</h2>
+<p>A linear analysis gives no collapse load. The reserve strength is therefore taken at first yield, $RSR\approx1/\eta_{max}$, where $\eta_{max}$ is the largest utilisation of a member:</p>
+$$RIF=\frac{RSR_{damaged}}{RSR_{intact}}\approx\frac{\eta_{max,intact}}{\eta_{max,damaged}}$$
+<p>Both values have to be calculated with the same accidental combination. If the intact frame is taken from the ultimate limit state, two load levels are mixed, and the index can become larger than 1. On this page the utilisation of a cross-section is $\eta=|N|/(Af_y)+|M|/(W_{pl}f_y)$ with $f_y=355$ MPa. The buckling of members is not included.</p></div>
+<div class="box"><b>Example.</b> For the rigid frame with IPE360 and HEB260 the largest utilisation is 0.31 when it is intact and 1.16 without the mid-side column:
+$$RIF=\frac{0.308}{1.158}=0.27$$
+The value 1.16 means that the steel yields. It does not mean that the frame collapses, since a linear analysis cannot show what happens after first yield.</div>
+<div class="text"><p>The table shows that bracing helps only where it stands. A core in the middle bay improves the case of the mid-side column, but the corner column is as critical as in the rigid frame. The outriggers bring the load from the outer column back to the core. The steel weight has to be compared as well, because in this example the braced versions are heavier. In the assignment you change the profiles until the utilisation of all versions is similar.</p>
+
+<h2>When is first-order analysis enough?</h2>
+<p>EN 1993-1-1 uses the critical load factor. For each storey of a frame</p>
+$$\alpha_{cr}=\frac{H_{Ed}}{V_{Ed}}\cdot\frac{h}{\delta_{H,Ed}}$$
+<p>where $H_{Ed}$ and $V_{Ed}$ are the horizontal and vertical load at the bottom of the storey, $h$ is its height, and $\delta_{H,Ed}$ is its drift from the horizontal load. First-order analysis may be used for $\alpha_{cr}\ge10$ in an elastic analysis, and for $\alpha_{cr}\ge15$ in a plastic analysis. For $3\le\alpha_{cr}\lt10$ the sway effects may be multiplied by $1/(1-1/\alpha_{cr})$.</p></div>
+<section class="lab"><header><h3>Try it: the critical load factor of the rigid frame</h3><p>Pinned supports make the lowest storey soft. Find the smallest columns for which $\alpha_{cr}$ is at least 3.</p></header>
+<div class="grid two"><div class="ctl"><label for="c2"><span>Columns</span><select id="c2"><option>HEB200</option><option>HEB220</option><option>HEB240</option><option selected>HEB260</option><option>HEB280</option><option>HEB300</option></select></label><label for="b2"><span>Beams</span><select id="b2"><option>IPE300</option><option>IPE330</option><option selected>IPE360</option><option>IPE400</option><option>IPE450</option></select></label>
+<label for="r2"><span>Case</span><select id="r2"><option value="-1">Intact, ultimate limit state</option><option value="1">Mid-side column lost, accidental</option><option value="0">Corner column lost, accidental</option></select></label></div>
+<div class="pane"><svg id="acr" viewBox="0 0 640 300" role="img" aria-label="Critical load factor for the chosen frame on a scale with the limits 3 and 10"></svg></div></div>
+<p class="verdict" id="v2" aria-live="polite"></p></section>
+<div class="text"><p>After the loss of a column the frame is softer, but the load in the accidental combination is also smaller. Therefore $\alpha_{cr}$ has to be calculated for both situations.</p></div>
+
+<div class="use"><h2>For Assignment A.3</h2><p>You make a 2D steel frame with 6 to 12 storeys and 5 bays, rigid joints and pinned supports, and you choose the loads and the profiles. Then you make three modifications: bracing in the middle bay, bracing in the end bays, and outriggers. Each model is analysed intact, without a mid-side column and without a corner column, by linear analysis in Robot (recommended) or with Frame3D in MATLAB. You report $\eta_{max}$, $RIF$ and the steel weight, and you discuss the alternative load paths and the limits of linear analysis. The full text is on <a href="https://brightspace.au.dk/">Brightspace</a>.</p>
+{{assign}}
+<h3>Where you need this later</h3><p>In A.4 the same frames are analysed with second- and third-order effects. In B.1 to B.3 $\alpha_{cr}$ decides between the design methods of Eurocode 3.</p></div>
+<div class="text"><h2>Test yourself</h2><ol>
+<li>Under the accidental combination a frame has $\eta_{max}=0.42$ intact and 0.95 without a corner column. Find $RIF$. <div class="ask" data-ask="rif"></div></li>
+<li>The lowest storey has $H_{Ed}=150$ kN, $V_{Ed}=9000$ kN, $h=3.5$ m and a drift of 9 mm. Find $\alpha_{cr}$. <div class="ask" data-ask="acr"></div></li>
+<li>In your model the bracing is made of beam elements with rigid ends. What is the consequence for the forces in the frame?</li>
+<li>A braced frame has a higher $RIF$ than the rigid frame, but it also has 40 % more steel. What would you change before you compare them?</li></ol>
+<h2>References</h2><p>Smith and Coull (1991), Tall Building Structures: Analysis and Design, ch. 4. EN 1993-1-1:2005, 5.2.1 and 5.2.2.</p></div>

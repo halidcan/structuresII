@@ -1,0 +1,73 @@
+<h1>Robustness and how to measure it</h1>
+<p class="lead">In 1968 a gas explosion on the 18th floor of Ronan Point in London blew out one wall, and an entire corner of the 22-storey tower collapsed. Four people were killed and 17 were injured. How can one wall take down so much, and how do we avoid it?</p>
+
+<section class="lab"><header><h3>Try it: which measure helps most?</h3><p>The start values are the ones from the lecture, for a column that is lost during 50 years. Before you move anything, guess which is better: to halve the probability of an explosion, or to tie the building together.</p></header>
+<div class="grid two"><div class="ctl">
+<label for="ex"><span><i>Explosion, P(EX)</i><output id="exO"></output></span><input type="range" id="ex" min="0" max="10" step="0.5" value="2"></label>
+<label for="fi"><span><i>Fire, P(EX)</i><output id="fiO"></output></span><input type="range" id="fi" min="0" max="60" step="1" value="20"></label>
+<label for="he"><span><i>Human error, P(EX)</i><output id="heO"></output></span><input type="range" id="he" min="0" max="10" step="0.5" value="2"></label>
+<label for="ps"><span><i>Collapse after column loss, P(S|D)</i><output id="psO"></output></span><input type="range" id="ps" min="-3" max="0" step="0.01" value="-0.301"></label>
+<label for="ci"><span><i>C<sub>ind</sub> / C<sub>dir</sub></i><output id="ciO"></output></span><input type="range" id="ci" min="1" max="100" step="1" value="20"></label>
+<button class="btn b s" type="button" data-ps="0.5">No ties</button><button class="btn b s" type="button" data-ps="0.05">Tied, ductile joints</button><button class="btn b s" type="button" data-ps="0.005">Alternative path verified</button></div>
+<div class="pane"><svg id="tree" viewBox="0 0 640 330" role="img" aria-label="Event tree with probabilities, and direct and indirect risk"></svg></div></div>
+<div class="out"><div><small>column lost, P(D)</small><strong id="pd"></strong></div><div><small>collapse, P(S)</small><strong id="pc"></strong></div><div><small>total risk, in units of C<sub>dir</sub></small><strong id="rk"></strong></div><div><small>robustness index I<sub>rob</sub></small><strong id="ir"></strong></div></div>
+<p class="verdict" id="v1" aria-live="polite"></p></section>
+<p class="text">The probabilities that a column is lost are kept at 0.10 for explosion and human error, and at 0.01 for fire. The numbers are only an illustration, and in the assignment you discuss the frameworks without calculations.</p>
+
+<div class="text"><h2>What the failures have in common</h2>
+<p>At Ronan Point the precast wall and floor panels were held together essentially by friction and gravity, without continuous ties. When one wall was lost, the floors above had no other support. They fell, and the debris overloaded the floors below. Several other cases in the lecture have the same pattern, in which a local failure had no second load path.</p>
+<table><tr><th>Building</th><th>What failed first</th><th>Why it did not stay local</th></tr>
+<tr><td>Kemper Arena, 1979</td><td>One bolt in a hanger of the roof</td><td>The roof hung in a chain of elements without redundancy.</td></tr>
+<tr><td>C.W. Post dome, 1978</td><td>A shallow dome under one-sided snow and ice</td><td>The dome snapped through. This is a stability failure.</td></tr>
+<tr><td>Murrah Building, 1995</td><td>One ground-floor column under a transfer girder</td><td>The girder lost its support, and the bays above it collapsed.</td></tr></table>
+<p>EN 1991-1-7 defines robustness as the ability of a structure to withstand events like fire, explosions, impact or human error without damage that is disproportionate to the cause. Robustness is therefore a property of the whole system, and it depends on the structure, on the exposures and on the consequences. A check of single members does not show it.</p>
+
+<h2>The strategies in the Eurocode</h2>
+<p>EN 1990 covers foreseen events by partial factors and limit states. For unforeseen events, potential damage has to be avoided or limited. EN 1991-1-7 divides the strategies into two groups:</p></div>
+<div class="tree"><div class="n top1">Accidental design situations</div>
+<div class="col"><div class="n g">Identified accidental actions<small>explosion and impact, i.e. known events</small></div><ul><li>Sufficient minimum robustness</li><li>Prevent or reduce the action</li><li>Design the structure to sustain the action</li></ul></div>
+<div class="col"><div class="n m">Limit the extent of localised failure<small>unknown cause</small></div><ul><li>Enhanced redundancy, i.e. alternative load paths</li><li>Key element for a notional accidental action</li><li>Prescriptive rules for integrity and ductility, e.g. ties</li></ul></div></div>
+<p class="text small">After EN 1991-1-7:2006, Figure 3.1.</p>
+<div class="text"><p>What you have to do depends on the consequence class of the building.</p></div>
+<section class="lab"><header><h3>Try it: which class, and which strategy?</h3><p>Choose a building and change the number of storeys. The limits are the ones in Table A.1 of EN 1991-1-7, in the short form of the lecture.</p></header>
+<div class="grid two"><div class="ctl"><label for="use"><span>Building</span><select id="use"><option value="of">Hotel, flats or offices</option><option value="ho">Hospital</option><option value="si">House, single occupancy</option><option value="in">Industrial building</option><option value="gr">Grandstand, more than 5000 people</option></select></label>
+<label for="st"><span><i>Storeys</i><output id="stO"></output></span><input type="range" id="st" min="1" max="25" value="5"></label></div>
+<div class="pane"><p class="big" id="cc"></p><p id="ccT" aria-live="polite"></p></div></div></section>
+<div class="text"><p>In Denmark the National Annex to EN 1990 has additional rules for high-rise buildings, and the background is given in DS/INF 146. Buildings with more than 15 storeys are divided into segments, so that a collapse stops at the border of a segment. The floors at the border are designed for a vertical replacement load that imitates the impact from the floors above. For the version DK NA:2021 this load is 28, 34 or 41 kN/m² for 1 to 2, 3 to 4, and 5 or more storeys above. The National Annex was replaced in 2024, and thus you should check the values in the version that is in force. In Module C you compare these loads with a calculated impact.</p>
+<p>The second generation of the Eurocodes, EN 1990:2023 and EN 1991-1-7:2025, keeps the concept. The consequence classes are now defined in EN 1990, from CC0 to CC4. In this course we use the current DS/EN standards with the Danish National Annex.</p>
+
+<h2>Three ways to quantify robustness</h2>
+<p>The starting point is the same in all cases. An exposure $EX$ may give a local damage $D$, and the damage may give a failure of the system:</p>
+$$P(\mathrm{Collapse})=\sum_i\sum_j P(\mathrm{Collapse}\,|\,EX_i\cap D_j)\,P(D_j\,|\,EX_i)\,P(EX_i)$$
+<p>From right to left the three terms are the models of the exposure, of the member, and of the structure after the damage. Ties, ductility and redundancy influence only the last one.</p></div>
+<div class="scroll"><table class="wide"><tr><th>Framework</th><th>Index</th><th>Robust</th><th>Not robust</th><th>What it needs</th></tr>
+<tr><td>Deterministic</td><td>$RIF=\dfrac{RSR_{damaged}}{RSR_{intact}}$</td><td>1</td><td>0</td><td>One analysis of the intact and one of the damaged structure. You use it in A.3 and A.4.</td></tr>
+<tr><td>Reliability-based</td><td>$\beta_R=\dfrac{\beta_{intact}}{\beta_{intact}-\beta_{damaged}}$</td><td>$\infty$</td><td>towards 0</td><td>Distributions of loads and strengths, and a system model</td></tr>
+<tr><td>Reliability-based</td><td>$RI=\dfrac{P_{f,damaged}-P_{f,intact}}{P_{f,intact}}$</td><td>0</td><td>$\infty$</td><td>The same</td></tr>
+<tr><td>Risk-based</td><td>$I_{rob}=\dfrac{R_{Dir}}{R_{Dir}+R_{Ind}}$</td><td>1</td><td>0</td><td>In addition the probabilities of the exposures and the consequences</td></tr></table></div>
+<div class="text"><p>$RSR$ is the reserve strength ratio, i.e. the collapse load divided by the design load. The risk-based index is the only one in the table that includes the consequences, but it also needs the most input. If the exposure is unknown, the damage can be assumed directly, e.g. "column removed". The index is then conditional on this damage, which is the same idea as the notional removal of a member in EN 1991-1-7.</p></div>
+<section class="lab"><header><h3>Try it: two indices from the same structure</h3><p>Lower the reliability of the damaged structure and compare how fast the two indices react.</p></header>
+<div class="grid two"><div class="ctl"><label for="b0"><span><i>β intact</i><output id="b0O"></output></span><input type="range" id="b0" min="2.5" max="6" step="0.1" value="4.7"></label><label for="b1"><span><i>β damaged</i><output id="b1O"></output></span><input type="range" id="b1" min="0" max="6" step="0.1" value="3"></label></div>
+<div class="pane"><svg id="beta" viewBox="0 0 640 250" role="img" aria-label="Distribution of the safety margin with the reliability index of the intact and the damaged structure"></svg></div></div>
+<div class="out"><div><small>P<sub>f</sub> intact</small><strong id="p0"></strong></div><div><small>P<sub>f</sub> damaged</small><strong id="p1"></strong></div><div><small>β<sub>R</sub></small><strong id="bR"></strong></div><div><small>RI</small><strong id="RI"></strong></div></div>
+<p class="verdict" id="v2" aria-live="polite"></p></section>
+<div class="box"><b>Example.</b> The three exposures of the first figure give
+$$P(D)=0.10\cdot2\cdot10^{-3}+0.01\cdot20\cdot10^{-3}+0.10\cdot2\cdot10^{-3}=6\cdot10^{-4}$$
+Each of them contributes $2\cdot10^{-4}$, since the frequent fires have a low probability of damage. With one damage state $P(D)$ cancels, and for $C_{dir}=1$ and $C_{ind}=20$
+$$I_{rob}=\frac{1}{1+20\cdot0.50}=0.09$$
+without ties. With ties and ductile joints $P(S|D)=0.05$ gives 0.50.</div>
+
+<div class="text"><h2>How a collapse spreads</h2>
+<p>Starossek (2007) describes six types of progressive collapse. It is useful to know the type, because the countermeasures are different. For a zipper type you would strengthen the neighbours, whereas for a pancake type the falling mass has to be stopped.</p></div>
+<section class="lab"><header><h3>Try it: name the type</h3><p>Choose a type for each case and press Check.</p></header><div class="pane quiz" id="quiz"></div></section>
+<div class="text"><p>More redundancy is not always better. When all parts are tied together, a failing part can pull the others down. A border where the structure is allowed to separate, which is called compartmentalisation, can then limit the collapse. The choice depends on the exposure, on the load and on the structural system.</p>
+<p>A structure can find a second load path only when it deforms without breaking. After the first yield the forces move to parts that still have capacity, and the difference between the design strength and the final strength is the overstrength. Without ductile members and joints this reserve cannot be used, and thus the joints from Structures I are also important for robustness.</p></div>
+
+<div class="use"><h2>For Assignment A.1–A.2</h2><p>Task 1 asks for the Eurocode framework, including high-rise buildings in the Danish National Annex. Task 2 asks for the three frameworks with qualitative examples. Choose definitions that you can use again in A.3, where you calculate $RIF$. The full text is on <a href="https://brightspace.au.dk/">Brightspace</a>.</p>
+<h3>Where you need this later</h3><p>The failure of a bracing element is an instability type, which is the subject of Module B. In the pancake type, the energy of the falling floors is the starting point of Module C.</p></div>
+
+<div class="text"><h2>Test yourself</h2><ol>
+<li>The indirect consequences are 50 times the direct ones. Which $P(S|D)$ is needed for $I_{rob}=0.5$? <div class="ask" data-ask="irob"></div></li>
+<li>A building has very strong columns, but its floors only rest on short supports. Is it robust? Which class of strategy would you use?</li>
+<li>Which of the four indices can you calculate when you know nothing about the probability of an explosion?</li></ol>
+<h2>References</h2><p>EN 1991-1-7:2006, 3.3 and Annex A. DS/INF 146:2003. Baker et al. (2008) for $I_{rob}$. Jiang et al. (2020), Int. J. High-Rise Buildings 9(2):127–154. Starossek (2007), Engineering Structures 29(9):2302–2307.</p></div>
